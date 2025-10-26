@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="login-page">
+  <div class="login-container">
+    <h2>Đăng nhập</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="error-message">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <label for="tendangnhap">Tên đăng nhập:</label>
+      <input type="text" name="tendangnhap" required>
+
+      <label for="matkhau">Mật khẩu:</label>
+      <input type="password" name="matkhau" required>
+
+      <button type="submit">Đăng nhập</button>
+    </form>
+
+    <p class="note">
+      Chưa có tài khoản? <a href="{% url 'dangky' %}">Đăng ký ngay</a>
+    </p>
+  </div>
+</div>
+
+{% endblock %}

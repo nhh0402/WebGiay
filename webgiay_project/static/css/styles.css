@@ -1,0 +1,482 @@
+
+/* ======== DANH MỤC (SỬA LẠI) ======== */
+.danhmuc-container {
+  text-align: center;
+  margin: 30px auto;
+}
+
+.danhmuc-container h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* Danh sách danh mục */
+.danhmuc-container ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 20px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+/* Item danh mục */
+.danhmuc-container ul li {
+  flex: 0 0 auto;
+}
+
+/* ✅ Vùng click chiếm toàn bộ ảnh + chữ */
+.danhmuc-container ul li a {
+  display: inline-block;        /* giữ dạng khối có thể click */
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  text-align: center;
+}
+
+.danhmuc-container ul li a img {
+  display: block;               /* đảm bảo ảnh chiếm toàn khối */
+  width: 90px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 auto 6px;
+  cursor: pointer;              /* con trỏ tay khi hover */
+  transition: transform 0.3s ease;
+}
+
+/* Hiệu ứng hover nhẹ */
+.danhmuc-container ul li a:hover img {
+  transform: scale(1.05);
+}
+
+/* ======== LOẠI SẢN PHẨM ======== */
+.loai-container {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.loai-container h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* Căn card giữa và cách đều */
+.loai-container .row,
+.loai-container .d-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px; /* ✅ Tăng khoảng cách giữa các loại */
+}
+
+/* Card từng loại */
+.loai-container .card {
+  width: 190px;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: center;
+  cursor: pointer;
+  margin: 5px; /* ✅ thêm khoảng cách phụ giữa card */
+}
+
+.loai-container .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* === Phần hình loại === */
+.loai-container .card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: 1px solid #f1f1f1;
+  transition: transform 0.3s ease;
+}
+
+/* Phóng nhẹ khi hover */
+.loai-container .card:hover img {
+  transform: scale(1.05);
+}
+
+/* === Phần tên loại === */
+.loai-container .card-body {
+  padding: 10px;
+}
+
+.loai-container .card-body h6 {
+  margin: 6px 0 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+/* Đổi màu khi hover */
+
+
+/* === Toàn card click được === */
+.loai-container .card a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Responsive: giảm khoảng cách khi màn hình nhỏ */
+@media (max-width: 768px) {
+  .loai-container .card {
+    width: 45%;
+    margin: 10px 0;
+  }
+  .loai-container .row,
+  .loai-container .d-flex {
+    gap: 15px;
+  }
+}
+
+
+
+/* === Toàn card click được === */
+.loai-container .card a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .loai-container .card {
+    width: 45%;
+  }
+}
+
+@media (max-width: 480px) {
+  .loai-container .card {
+    width: 80%;
+  }
+}
+
+
+.product-page .carousel-inner img {
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease-in-out;
+}
+
+.product-page .carousel-inner img:hover {
+  transform: scale(1.03);
+}
+
+.product-page .custom-control {
+  width: 45px;
+  height: 45px;
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.3s ease;
+}
+
+.product-page .custom-control:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.product-page .carousel-control-prev-icon,
+.product-page .carousel-control-next-icon {
+  filter: invert(1) brightness(1.2);
+  width: 20px;
+  height: 20px;
+}
+
+.product-page .btn-custom {
+  background: linear-gradient(135deg, #ff5e94, #ff9966);
+  border: none;
+  color: white;
+  border-radius: 25px;
+  padding: 8px 18px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.product-page .btn-custom:hover {
+  background: linear-gradient(135deg, #ff9966, #ff5e94);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 94, 148, 0.4);
+}
+
+
+ .error {
+  color: #e53935;
+  font-size: 13px;
+  margin-top: 3px;
+  display: block;
+  font-style: italic;
+}
+
+ /* === Trang đăng nhập === */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: linear-gradient(135deg, #fafafa, #f7f7f8);
+  padding: 40px 0;
+}
+
+/* Khung đăng nhập */
+.login-container {
+  background: #fff;
+  width: 520px;
+  padding: 35px 30px 45px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #6a707e;
+}
+
+.login-container h2 {
+  color: #6a707e;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+}
+
+/* Form */
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.login-container label {
+  font-size: 15px;
+  color: #6a707e;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+  padding: 10px 12px;
+  border: 1.5px solid #dcdcdc;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+  color: #6a707e;
+  background-color: #fafafa;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: #ff7ca3;
+  box-shadow: 0 0 5px rgba(255, 124, 163, 0.3);
+  background-color: #fff;
+}
+.login-container button {
+  background: linear-gradient(135deg, #c8ac3b, #c1111f);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.login-container button:hover {
+  background: linear-gradient(135deg, #c1111f, #c8ac3b);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 124, 163, 0.3);
+}
+
+/* Thông báo lỗi */
+.error-message {
+  color: #ff4d4f;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* Ghi chú cuối form */
+.login-container .note {
+  margin-top: 20px;
+  color: #6a707e;
+  font-size: 14.5px;
+}
+
+.login-container .note a {
+  color: #ea0e26;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-container .note a:hover {
+  text-decoration: underline;
+}
+
+.menu-1 ul li {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+.menu-1 ul li a {
+  color: #333;
+  font-weight: 500;
+  text-transform: capitalize;
+  transition: color 0.3s ease;
+}
+
+.menu-1 ul li a:hover {
+  color: #ff5e94; /* màu hồng chủ đạo của bạn */
+}
+
+/* === Trang đăng ký === */
+.dangky {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  background: linear-gradient(135deg, #f7f8f9, #fafafa);
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: #6a707e;
+}
+
+.dangky .register-container {
+  width: 1000px;
+  background: #fff;
+  padding: 35px 30px 45px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #6a707e;
+}
+
+.dangky .register-container h2 {
+  color: #636a77;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  letter-spacing: 0.5px;
+}
+
+/* --- Cấu trúc form 3 cột --- */
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #6a707e;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #dcdcdc;
+  font-size: 15px;
+  background: #fafafa;
+  color: #6a707e;
+  transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+  color: #9a9fa7;
+}
+
+.form-group input:focus {
+  border-color: #ea0e26;
+  box-shadow: 0 0 6px rgba(255, 124, 163, 0.3);
+  background: #fff;
+  outline: none;
+}
+
+
+.dangky .register-container button {
+  width: 100%;
+  background: linear-gradient(135deg, #ea0e26, #c8ac3b);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.dangky .register-container button:hover {
+  background: linear-gradient(135deg, #c8ac3b, #ea0e26);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 124, 163, 0.3);
+}
+
+/* --- Dòng “Đã có tài khoản?” --- */
+.dangky .register-container p {
+  margin-top: 25px;
+  font-size: 15px;
+  color: #6a707e;
+}
+
+.dangky .register-container p a {
+  color: #ff7ca3;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.dangky .register-container p a:hover {
+  color: #ff4f7d;
+  text-decoration: underline;
+}
+
+@media (max-width: 992px) {
+  .dangky .register-container {
+    width: 95%;
+    padding: 25px 20px 35px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-group label {
+    font-size: 14px;
+  }
+}
+  .DanhMuc {
+        text-align: center;
+          font-size: 16px;
+    }
+  .DanhMuc a{
+      margin: 10px;
+  }

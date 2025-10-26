@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="dangky">
+  <div class="register-container">
+    <h2><i class="fa-solid fa-user-plus"></i> Đăng ký tài khoản</h2>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="id_tendangnhap">Tên đăng nhập</label>
+          {{ form.tendangnhap }}
+          {% if form.tendangnhap.errors %}
+            <small class="error">{{ form.tendangnhap.errors.0 }}</small>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label for="id_hoten">Họ tên</label>
+          {{ form.hoten }}
+          {% if form.hoten.errors %}
+            <small class="error">{{ form.hoten.errors.0 }}</small>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label for="id_email">Email</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+            <small class="error">{{ form.email.errors.0 }}</small>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="id_sodienthoai">Số điện thoại</label>
+          {{ form.sodienthoai }}
+          {% if form.sodienthoai.errors %}
+            <small class="error">{{ form.sodienthoai.errors.0 }}</small>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label for="id_matkhau">Mật khẩu</label>
+          {{ form.matkhau }}
+          {% if form.matkhau.errors %}
+            <small class="error">{{ form.matkhau.errors.0 }}</small>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label for="id_nhap_lai_matkhau">Nhập lại mật khẩu</label>
+          {{ form.nhap_lai_matkhau }}
+          {% if form.nhap_lai_matkhau.errors %}
+            <small class="error">{{ form.nhap_lai_matkhau.errors.0 }}</small>
+          {% endif %}
+        </div>
+      </div>
+
+      <button type="submit">Đăng ký</button>
+    </form>
+
+    <p>Đã có tài khoản? <a href="{% url 'login' %}">Đăng nhập ngay</a></p>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- ======== DANH MỤC ======== -->
+<div class="danhmuc-container text-center my-4">
+  <h3>Danh mục</h3>
+  <ul class="d-flex flex-wrap justify-content-center gap-3 list-unstyled">
+    {% for dm in ds_danhmuc %}
+      <li>
+        <a href="#" class="danhmuc text-decoration-none text-dark" data-id="{{ dm.id }}">
+          {% if dm.hinhdm %}
+            <img src="{{ dm.hinhdm.url }}" alt="{{ dm.tendanhmuc }}">
+          {% else %}
+            <img src="{% static 'images/no-image.png' %}" alt="Không có hình">
+          {% endif %}
+          <span>{{ dm.tendanhmuc }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<!-- ======== LOẠI + SẢN PHẨM THEO DANH MỤC ======== -->
+{% for dm in ds_danhmuc %}
+<div class="danhmuc-content" id="danhmuc-{{ dm.id }}" style="display:none; margin-top:30px;">
+
+  <!-- ✅ PHẦN LOẠI -->
+  <div class="loai-container text-center">
+    <h3>Loại sản phẩm của {{ dm.tendanhmuc }}</h3>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      {% for loai in ds_loai %}
+        {% if loai.danhmuc_id == dm.id %}
+        <div class="card loai-card" data-loai="{{ loai.id }}">
+          <a href="#" class="chon-loai text-decoration-none text-dark">
+            {% if loai.hinhloai %}
+              <img src="{{ loai.hinhloai.url }}" alt="{{ loai.tenloai }}">
+            {% else %}
+              <img src="{% static 'images/no-image.png' %}" alt="Không có hình">
+            {% endif %}
+            <div class="card-body">
+              <h6 class="fw-semibold">{{ loai.tenloai }}</h6>
+            </div>
+          </a>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ✅ PHẦN SẢN PHẨM TRONG DANH MỤC -->
+  <div class="container my-4 product-page sp-danhmuc" id="sp-danhmuc-{{ dm.id }}">
+    <h3 class="text-center mb-3">Tất cả sản phẩm trong {{ dm.tendanhmuc }}</h3>
+    <div class="row justify-content-center">
+      {% for sp in sanphams %}
+        {% if sp.loai.danhmuc_id == dm.id %}
+        <div class="col-md-3 mb-4" data-loai="{{ sp.loai.id }}">
+          <div class="card h-100 text-center shadow-sm border-0">
+            {% if sp.hinhanh.first %}
+              <img src="{{ sp.hinhanh.first.hinhanh.url }}" class="card-img-top rounded-4" alt="{{ sp.tensp }}">
+            {% else %}
+              <img src="{% static 'images/no-image.png' %}" class="card-img-top rounded-4" alt="Không có hình">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ sp.tensp }}</h5>
+              <p class="text-danger fw-bold">{{ sp.gia }} ₫</p>
+              <a href="{% url 'product-detail' sp.id %}" class="btn btn-custom btn-sm">Xem chi tiết</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endfor %}
+
+<!-- ======== TẤT CẢ SẢN PHẨM (trang ban đầu) ======== -->
+{% if sanphams %}
+<div class="container my-5 product-page all-products">
+  <h2 class="text-center mb-4">Tất cả sản phẩm</h2>
+  <div class="row justify-content-center">
+    {% for sp in sanphams %}
+    <div class="col-md-3 mb-4">
+      <div class="card h-100 text-center shadow-sm border-0">
+        {% if sp.hinhanh.first %}
+          <img src="{{ sp.hinhanh.first.hinhanh.url }}" class="card-img-top rounded-4" alt="{{ sp.tensp }}">
+        {% else %}
+          <img src="{% static 'images/no-image.png' %}" class="card-img-top rounded-4" alt="Không có hình">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title fw-bold">{{ sp.tensp }}</h5>
+          <p class="text-danger fw-bold">{{ sp.gia }} ₫</p>
+          <a href="{% url 'product-detail' sp.id %}" class="btn btn-custom btn-sm">Xem chi tiết</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ======== SCRIPT ======== -->
+<script>
+document.querySelectorAll('.danhmuc').forEach(item => {
+  item.addEventListener('click', e => {
+    e.preventDefault();
+    const id = item.getAttribute('data-id');
+
+    // Ẩn sản phẩm tổng
+    const allProducts = document.querySelector('.all-products');
+    if (allProducts) allProducts.style.display = 'none';
+
+    // Ẩn các danh mục khác
+    document.querySelectorAll('.danhmuc-content').forEach(box => box.style.display = 'none');
+
+    // Hiện danh mục được chọn
+    const show = document.getElementById('danhmuc-' + id);
+    if (show) {
+      show.style.display = 'block';
+      show.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ✅ Hiện tất cả sản phẩm trong danh mục đó
+    document.querySelectorAll('.sp-danhmuc').forEach(sp => sp.style.display = 'none');
+    const spContainer = document.getElementById('sp-danhmuc-' + id);
+    if (spContainer) spContainer.style.display = 'block';
+  });
+});
+
+// ✅ Khi click loại -> chỉ hiện sản phẩm của loại đó
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.chon-loai')) {
+    e.preventDefault();
+    const card = e.target.closest('.loai-card');
+    const loaiId = card.getAttribute('data-loai');
+
+    // Ẩn tất cả sản phẩm danh mục
+    document.querySelectorAll('.sp-danhmuc').forEach(sp => sp.style.display = 'none');
+
+    // Tìm danh mục chứa loại đó
+    const danhMucDiv = card.closest('.danhmuc-content');
+    const spContainer = danhMucDiv.querySelector('.sp-danhmuc');
+
+    if (spContainer) {
+      spContainer.style.display = 'block';
+      spContainer.scrollIntoView({ behavior: 'smooth' });
+
+      // Chỉ hiện sản phẩm thuộc loại được chọn
+      spContainer.querySelectorAll('.col-md-3').forEach(col => {
+        col.style.display = (col.getAttribute('data-loai') === loaiId) ? 'block' : 'none';
+      });
+    }
+  }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

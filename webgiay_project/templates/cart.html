@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+  <h3 class="text-center mb-4">🛒 Giỏ hàng của bạn</h3>
+
+  {% if cart %}
+  <table class="table table-bordered text-center align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Hình ảnh</th>
+        <th>Tên sản phẩm</th>
+        <th>Màu</th>
+        <th>Size</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Thành tiền</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for key, item in cart.items %}
+      <tr>
+        <td><img src="{{ item.hinhanh }}" width="70" class="rounded"></td>
+        <td>{{ item.tensp }}</td>
+        <td>{{ item.mau }}</td>
+        <td>{{ item.size }}</td>
+        <td>{{ item.gia|floatformat:0 }} ₫</td>
+        <td>{{ item.soluong }}</td>
+        <td class="text-danger fw-bold">{{ item.gia|floatformat:0|add:item.soluong }} ₫</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4 class="text-end mt-3">Tổng cộng: <span class="text-danger">{{ tong_tien|floatformat:0 }} ₫</span></h4>
+  {% else %}
+  <p class="text-center text-muted">Giỏ hàng đang trống </p>
+  {% endif %}
+</div>
+
+{% endblock %}

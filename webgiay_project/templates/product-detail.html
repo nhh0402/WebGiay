@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="colorlib-product">
+  <div class="container">
+    <div class="row row-pb-lg product-detail-wrap">
+
+      <!-- ✅ Vùng hình ảnh sản phẩm -->
+      <div class="col-sm-8">
+        <div class="owl-carousel owl-theme">
+
+          {% for img in sp.hinhanh.all %}
+          <div class="item">
+            <div class="product-entry border rounded shadow-sm">
+              <a href="#" class="prod-img">
+                <img src="{{ img.hinhanh.url }}" class="img-fluid rounded" alt="{{ sp.tensp }}">
+              </a>
+            </div>
+          </div>
+          {% empty %}
+          <div class="item">
+            <div class="product-entry border rounded shadow-sm">
+              <img src="{% static 'images/no-image.png' %}" class="img-fluid" alt="Không có hình">
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <div class="col-sm-4">
+        <div class="product-desc ps-3">
+          <h3 class="fw-bold">Tên Sản Phẩm: {{ sp.tensp }}</h3>
+
+          <p class="price fs-4 text-danger fw-bold">
+            Giá: {{ sp.gia }} VND
+          </p>
+
+          <ul class="list-unstyled mt-3 mb-4 text-muted">
+            <li><strong>Thương Hiệu:</strong> {{ sp.loai.tenloai }}</li>
+
+
+<div class="mb-3">
+  <label class="form-label fw-semibold d-block mb-2">Màu:</label>
+    {% for mau in sp.MAU %}
+      {% with ten_mau=mau.0 %}
+      <label class="color-circle" title="{{ ten_mau }}">
+        <input type="radio" name="mau" value="{{ ten_mau }}" {% if ten_mau == sp.mau %}checked{% endif %}>
+        <span class="circle" style="background-color:
+          {% if ten_mau == 'Đen' %}#000
+          {% elif ten_mau == 'Trắng' %}#fff;border:1px solid #ccc;
+          {% elif ten_mau == 'Đỏ' %}#e74c3c
+          {% elif ten_mau == 'Xanh' %}#3498db
+          {% elif ten_mau == 'Vàng' %}#f1c40f
+          {% else %}#ccc{% endif %};
+        "></span>
+      </label>
+      {% endwith %}
+    {% endfor %}
+  </div>
+
+
+           <div class="mb-3">
+      <label for="size" class="form-label fw-semibold">Chọn size:</label>
+      <select id="size" name="size" class="form-select" required>
+        <option value="{{ sp.size }}">{{ sp.size }}</option>
+        {% for sz in sp.SIZE %}
+          {% if sz.0 != sp.size %}
+            <option value="{{ sz.0 }}">{{ sz.1 }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+
+            <li><strong>Số lượng tồn:</strong> {{ sp.soluong }}</li>
+          </ul>
+
+
+    <form method="post" action="{% url 'add-to-cart-detail' sp.id %}">
+  {% csrf_token %}
+
+  <input type="hidden" name="size" value="{{ sp.size }}">
+  <input type="hidden" name="mau" value="{{ sp.mau }}">
+
+  <div class="input-group mb-4" style="width: 150px;">
+    <button type="button" class="btn btn-outline-secondary quantity-left-minus" data-type="minus">
+      <i class="icon-minus2"></i>
+    </button>
+    <input type="text" id="quantity" name="quantity" class="form-control text-center" value="1" min="1" max="100">
+    <button type="button" class="btn btn-outline-secondary quantity-right-plus" data-type="plus">
+      <i class="icon-plus2"></i>
+    </button>
+  </div>
+
+  <div class="text-center">
+    <button type="submit" class="btn btn-primary px-4 py-2">
+      <i class="icon-shopping-cart"></i> Thêm vào giỏ hàng
+    </button>
+  </div>
+</form>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-5">
+      <div class="col-sm-12">
+        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link active" id="pills-description-tab" data-bs-toggle="pill" href="#pills-description" role="tab">Mô tả</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="pills-manufacturer-tab" data-bs-toggle="pill" href="#pills-manufacturer" role="tab">Thông tin thêm</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="pills-review-tab" data-bs-toggle="pill" href="#pills-review" role="tab">Đánh giá</a>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="pills-tabContent">
+
+          <div class="tab-pane border fade show active p-3" id="pills-description" role="tabpanel">
+            <p>{{ sp.mota }}</p>
+          </div>
+
+
+          <div class="tab-pane border fade p-3" id="pills-manufacturer" role="tabpanel">
+<!--            <p>Sản phẩm thuộc loại: <strong>{{ sp.loai.tenloai }}</strong></p>-->
+<!--            <p>Được thiết kế với chất liệu bền đẹp, phù hợp cho phong cách <strong>{{ sp.gioitinh }}</strong>.</p>-->
+          </div>
+
+          <div class="tab-pane border fade p-3" id="pills-review" role="tabpanel">
+<!--            <h5>Chưa có đánh giá nào.</h5>-->
+<!--            <p>Hãy là người đầu tiên đánh giá sản phẩm này!</p>-->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ✅ Owl Carousel và Bootstrap JS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script>
+  $(document).ready(function(){
+    $(".owl-carousel").owlCarousel({
+      loop:true,
+      margin:10,
+      nav:true,
+      dots:true,
+      autoplay:true,
+      autoplayTimeout:2500,
+      autoplayHoverPause:true,
+      responsive:{
+        0:{ items:1 },
+        600:{ items:1 },
+        1000:{ items:1 }
+      }
+    });
+
+    // Tăng giảm số lượng
+    $('.quantity-right-plus').click(function(e){
+      e.preventDefault();
+      var quantity = parseInt($('#quantity').val());
+      $('#quantity').val(quantity + 1);
+    });
+
+    $('.quantity-left-minus').click(function(e){
+      e.preventDefault();
+      var quantity = parseInt($('#quantity').val());
+      if(quantity > 1){
+        $('#quantity').val(quantity - 1);
+      }
+    });
+  });
+</script>
+<style>
+
+    .color-circle {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.color-circle input[type="radio"] {
+  display: none;
+}
+
+.color-circle .circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.color-circle input[type="radio"]:checked + .circle {
+  border: 3px solid #136c09;
+  transform: scale(1.1);
+  box-shadow: 0 0 5px rgba(221, 30, 5, 0.5);
+}
+
+</style>
+{% endblock %}
